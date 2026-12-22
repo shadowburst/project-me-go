@@ -1,0 +1,553 @@
+.atlas-map {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: var(--paper);
+    touch-action: none;
+}
+.lens,
+.print-lines g {
+    --node-color: oklch(from var(--accent) l 0.14 calc(h + var(--tone, 0)));
+}
+.print-lines g {
+    stroke: var(--node-color);
+    stroke-width: 1.5;
+}
+.atlas-map .print-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1;
+}
+.print-lines path:first-child {
+    opacity: 0.3;
+}
+.print-lines .branch-pulse {
+    opacity: 0;
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 0.25 1;
+}
+.print-lines .related {
+    stroke-dasharray: 3 5;
+}
+.atlas-map .node-art {
+    position: absolute;
+    z-index: 1;
+    width: calc(var(--art-radius) * 2);
+    height: calc(var(--art-radius) * 2);
+    translate: -50% -50%;
+    overflow: visible;
+    pointer-events: none;
+    background: var(--paper);
+    border-radius: 50%;
+    color: var(--node-color);
+    fill: currentColor;
+    stroke-width: 1;
+}
+.lens[data-lens='0'] .node-art {
+    color: var(--accent);
+}
+.lens:has(:hover, :focus-visible) .node-art {
+    box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 16%, transparent);
+}
+.afterimage {
+    cy: calc(-7px - 3px * var(--open));
+}
+.projection-stage {
+    position: absolute;
+    inset: 0 0 85px;
+    pointer-events: none;
+}
+.map-scene,
+.map-outgoing {
+    position: absolute;
+    inset: 0;
+}
+.map-outgoing {
+    pointer-events: none;
+}
+.map-scene {
+    view-transition-name: map-scene;
+}
+.atlas .map-scene:focus {
+    outline: none;
+}
+.lens {
+    position: absolute;
+    inset: 0 auto auto 0;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    --reach: calc(var(--r) + 2px);
+}
+.lens.center {
+    z-index: 1;
+}
+.atlas-map .lens-label {
+    user-select: none;
+    opacity: var(--label, 1);
+    position: absolute;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    width: min(calc(var(--stage) * 0.22 - 14px), 280px);
+    min-height: 0;
+    min-width: 0;
+    padding: 9px;
+    color: var(--ink);
+    border-radius: 14px;
+    background: transparent;
+}
+.lens-label::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: calc(var(--r) * 2 + 20px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+.lens.left .lens-label {
+    right: var(--reach);
+    transform: translateY(-50%);
+    text-align: right;
+    align-items: flex-end;
+}
+.lens:is(.left, .right) .lens-label {
+    padding-block: 4px;
+}
+.lens.left .lens-label::before {
+    left: calc(100% + var(--reach));
+}
+.lens.right .lens-label {
+    left: var(--reach);
+    transform: translateY(-50%);
+}
+.lens.right .lens-label::before {
+    left: calc(-1 * var(--reach));
+}
+.lens.center .lens-label,
+.lens.above .lens-label,
+.lens.below .lens-label {
+    transform: translateX(-50%);
+    text-align: center;
+    align-items: center;
+    top: var(--reach);
+}
+.center .lens-content .lens-label {
+    width: max-content;
+    max-width: min(calc(var(--stage) * 0.28), 320px);
+    background: var(--paper);
+    gap: 7px;
+}
+.lens.center .lens-label::before,
+.lens.below .lens-label::before {
+    left: 50%;
+    top: calc(-1 * var(--reach));
+}
+.lens.above .lens-label {
+    bottom: var(--reach);
+    top: auto;
+}
+.lens.above .lens-label::before {
+    left: 50%;
+    top: calc(100% + var(--reach));
+}
+.lens-title,
+.lens-description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    text-wrap: balance;
+}
+.lens-label > :not(.lens-title) {
+    opacity: var(--info, 1);
+}
+.lens-title {
+    scale: var(--title-scale, 1);
+    font: 500 17px/1.2 var(--font-sans);
+    letter-spacing: -0.025em;
+}
+.lens-title .status-icon {
+    margin-right: 5px;
+    vertical-align: -1px;
+}
+.lens.center .lens-title {
+    font-size: 29px;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+}
+.lens-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+    white-space: nowrap;
+}
+.lens-meta:has(> .sr-only:only-child) {
+    position: absolute;
+}
+.lens-meta > span:has(svg) {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+.atlas-map .lens-meta svg {
+    width: 14px;
+    height: 14px;
+}
+.lens-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.4;
+    text-wrap: pretty;
+}
+.lens-meta :is(.branch-preview, .lens-description) {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+}
+.lens-content {
+    transform-origin: 0 0;
+    scale: var(--arrival, 1);
+}
+.focus-card {
+    --icon-radius: calc(var(--r) / var(--arrival, 1));
+    --icon-y: calc(24px + var(--heading) + var(--icon-radius));
+    position: absolute;
+    translate: -50% calc(-1 * var(--icon-y));
+    transform-origin: 50% var(--icon-y);
+    scale: var(--arrival, 1);
+    width: clamp(264px, calc(var(--stage) * 0.35), 324px);
+    padding: 14px 12px 10px;
+}
+.focus-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    z-index: -1;
+    opacity: var(--info, 1);
+}
+.atlas-map .lens.center .focus-card .lens-label {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    transform: none;
+    top: 0;
+    background: transparent;
+    padding: 0 6px 6px;
+    gap: 4px;
+}
+.focus-card .lens-title {
+    margin-bottom: calc(2 * var(--icon-radius) + 10px);
+}
+.lens.center .focus-card .lens-label::before {
+    top: calc(var(--icon-y) - 14px);
+}
+.focus-card .lens-meta {
+    position: absolute;
+    clip-path: inset(50%);
+}
+.atlas-map .focus-card .lens-description {
+    text-align: center;
+    margin: 0 4px 12px;
+    font-size: 14px;
+    color: var(--muted);
+    -webkit-line-clamp: 2;
+}
+.item-details {
+    opacity: var(--info, 1);
+}
+.node-actions {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-top: 1px solid var(--line);
+    padding-top: 5px;
+    margin-top: 5px;
+    color: var(--muted);
+}
+.atlas-map .node-actions button {
+    flex-direction: column;
+    gap: 3px;
+    min-height: 46px;
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 550;
+}
+.atlas-map .node-actions svg {
+    width: 16px;
+    height: 16px;
+}
+.node-actions button:is(:hover, :focus-visible, [aria-pressed='true']) {
+    color: var(--accent);
+    background: var(--wash);
+}
+.destination {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    padding-bottom: 4px;
+}
+.destination .solid {
+    width: 100%;
+}
+.focus-card .statuses {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    border-top: 1px solid var(--line);
+    padding-top: 6px;
+}
+.atlas-map .statuses button {
+    flex: auto;
+    gap: 5px;
+    min-width: 30px;
+    min-height: 36px;
+    padding: 0 3px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+.statuses button[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--accent) 13%, var(--card));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent);
+    font-weight: 600;
+    color: var(--ink);
+}
+.atlas-map.portrait .focus-card {
+    width: min(92vw, 320px);
+}
+.atlas-map.compact .focus-card .lens-description {
+    -webkit-line-clamp: 1;
+    margin-bottom: 4px;
+}
+.atlas-map.short .focus-card .lens-description {
+    display: none;
+}
+.short .focus-card {
+    padding-block: 6px;
+}
+.short .node-actions button {
+    min-height: 34px;
+}
+.short .node-actions svg {
+    display: none;
+}
+@media (hover: hover) {
+    .lens:not(.center) .lens-label:enabled:hover .lens-title {
+        color: var(--accent);
+        translate: 0 -2px;
+    }
+}
+.map-tools,
+.map-pages {
+    display: flex;
+    position: absolute;
+    bottom: max(24px, env(safe-area-inset-bottom));
+    align-items: center;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 12px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 550;
+}
+.map-tools {
+    right: 24px;
+}
+.map-pages {
+    left: 24px;
+}
+.atlas-map button:disabled {
+    cursor: default;
+}
+.map-tools button:disabled,
+.map-pages button:disabled {
+    opacity: 0.5;
+}
+.map-tools button:first-child {
+    margin-right: 6px;
+    position: relative;
+}
+.map-tools button:first-child::after {
+    content: '';
+    position: absolute;
+    right: -5px;
+    height: 50%;
+    border-right: 1px solid var(--line);
+}
+.atlas-map button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+.atlas-map button:not(.lens-label, .solid):is(:enabled:hover, [aria-current='true']) {
+    background: var(--wash);
+}
+.atlas-map svg {
+    flex: none;
+    width: 19px;
+    height: 19px;
+    stroke-width: 1.7;
+}
+.map-index {
+    touch-action: pan-y;
+    margin: auto;
+    width: min(440px, 94vw);
+    max-height: 78dvh;
+    padding: 0 16px 16px;
+    background: var(--card);
+    color: inherit;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+.map-index::backdrop {
+    background: #07171299;
+}
+.map-index header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: inherit;
+    border-bottom: 1px solid var(--line);
+    padding-block: 10px;
+    font: 550 22px/1.2 var(--font-display);
+}
+.map-index li button {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 12px;
+    text-align: left;
+    padding: 8px;
+    scroll-margin-top: 85px;
+}
+@media (min-width: 900px) {
+    .workspace:has(.panel) .projection-stage {
+        right: 382px;
+    }
+}
+.portrait {
+    .lens.above .lens-label,
+    .lens.below .lens-label {
+        width: min(calc(var(--stage) * 0.32), 182px);
+        padding: 3px;
+        gap: 4px;
+    }
+    .lens.above .lens-title,
+    .lens.below .lens-title {
+        font-size: 15px;
+    }
+    .center .lens-content .lens-label {
+        max-width: min(78vw, 310px);
+        padding: 4px;
+    }
+    .lens-meta {
+        font-size: 12px;
+        gap: 4px;
+    }
+}
+@media (max-width: 899px) {
+    .map-tools,
+    .map-pages {
+        bottom: max(10px, env(safe-area-inset-bottom));
+    }
+    .map-tools {
+        right: 10px;
+    }
+    .map-pages {
+        left: 8px;
+        transform: none;
+        font-size: 12px;
+        gap: 0;
+    }
+    .projection-stage {
+        bottom: 72px;
+    }
+    .atlas-map button {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    .atlas-map .map-pages button {
+        min-width: 32px;
+    }
+}
+@media (max-width: 359px) {
+    .portrait .lens:is(.above, .below) .lens-label {
+        width: 46vw;
+    }
+    .atlas-map .map-tools button {
+        min-width: 36px;
+    }
+}
+.compact {
+    .lens .lens-title {
+        -webkit-line-clamp: 1;
+    }
+    .lens-label .lens-title {
+        font-size: 15px;
+    }
+    .lens.center .lens-label {
+        gap: 3px;
+    }
+}
+:is(.portrait, .compact) .lens.center .lens-title {
+    font-size: 22px;
+}
+.portrait.compact:not(.short) .lens:not(.center) .lens-title {
+    -webkit-line-clamp: 2;
+}
+.short {
+    .center .lens-description {
+        -webkit-line-clamp: 1;
+    }
+    .center .lens-meta {
+        display: none;
+    }
+    .lens.center .lens-label {
+        padding: 2px;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .lens-title,
+    .lens-label::before {
+        transition:
+            color 0.18s,
+            translate 0.18s,
+            box-shadow 0.22s;
+    }
+    .atlas-map button {
+        transition:
+            background 0.2s,
+            color 0.2s,
+            box-shadow 0.2s;
+    }
+    .map-index[open],
+    .map-pages {
+        animation: resolve 0.28s ease-out both;
+    }
+}

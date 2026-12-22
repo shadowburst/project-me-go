@@ -1,6 +1,8 @@
 package routes
 
 import (
+	"strconv"
+
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
 
@@ -8,7 +10,11 @@ import (
 )
 
 func Channels(channel *routing.Channels) {
-	channel.Private("example-channel", func(_ *web.Request, _ *models.User) (bool, error) {
-		return true, nil
+	channel.Private("projects.{id}", func(r *web.Request, user *models.User) (bool, error) {
+		id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
+		if err != nil || id <= 0 {
+			return false, nil
+		}
+		return models.IsMember(r, id, user.ID)
 	})
 }

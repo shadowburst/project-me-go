@@ -1,0 +1,5 @@
+secured: true
+services:
+    - postgres
+workers:
+    - reverb

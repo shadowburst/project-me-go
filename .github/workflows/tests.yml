@@ -1,0 +1,42 @@
+name: Tests
+on: [push, pull_request]
+
+permissions:
+    contents: read
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        services:
+            postgres:
+                image: postgres:17
+                env:
+                    POSTGRES_DB: project_me_go
+                    POSTGRES_PASSWORD: testing
+                ports:
+                    - 5432:5432
+                options: >-
+                    --health-cmd "pg_isready -U postgres"
+                    --health-interval 5s --health-timeout 5s --health-retries 10
+        env:
+            APP_ENV: testing
+            APP_URL: http://localhost:8000
+            DATABASE_URL: postgres://postgres:testing@localhost:5432/project_me_go?sslmode=disable
+        steps:
+            - uses: actions/checkout@v5
+            - uses: actions/setup-go@v6
+              with:
+                  go-version-file: go.mod
+            - uses: actions/setup-node@v6
+              with:
+                  node-version: 24
+                  cache: npm
+            - run: npm ci
+            - run: npm run types:check
+            - run: npm run check
+            - run: npm run build
+            - run: test -z "$(gofmt -l $(git ls-files '*.go'))"
+            - run: go vet ./...
+            - run: go build ./...
+            - run: echo "APP_KEY=base64:$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+            - run: go test ./...

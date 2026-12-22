@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Sign in · Project Me</title>
+    <style>
+        body { display: grid; min-height: 100dvh; margin: 0; place-items: center; text-align: center; font-family: system-ui, sans-serif }
+        button { padding: .8rem 2rem; border: 0; border-radius: 2rem; background: CanvasText; color: Canvas; font: inherit; font-weight: 600; cursor: pointer }
+    </style>
+</head>
+<body>
+    <form method="post">
+        {{csrfField}}
+        <img src="/favicon.svg" alt="" width="58" height="58">
+        <h1>Project Me</h1>
+        <p>Your sign-in link is ready to use.</p>
+        <button>Sign in to Project Me</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,835 @@
+[data-palette] {
+    color-scheme: light dark;
+    --paper: light-dark(#fafaf8, #191a1c);
+    --ink: light-dark(#252528, #f3f2ee);
+    --accent: light-dark(#5542bc, #beb2ff);
+    --progress: light-dark(#985b0f, #ffc474);
+    --done: light-dark(#28694c, #81dbaf);
+    --destructive: light-dark(#b13636, #ff9999);
+}
+[data-palette='catppuccin'] {
+    --paper: light-dark(#eff1f5, #1e1e2e);
+    --ink: light-dark(#4c4f69, #cdd6f4);
+    --accent: light-dark(#8232e7, #cba6f7);
+    --progress: light-dark(#bf5b00, #f9e2af);
+    --done: light-dark(#27873b, #a6e3a1);
+    --destructive: light-dark(#c20c43, #f38ba8);
+}
+[data-palette='nord'] {
+    --paper: light-dark(#eceff4, #2e3440);
+    --ink: light-dark(#2e3440, #eceff4);
+    --accent: light-dark(#37667f, #88c0d0);
+    --progress: light-dark(#ac572d, #ebcb8b);
+    --done: light-dark(#50733a, #a3be8c);
+    --destructive: light-dark(#a23745, #efa0a9);
+}
+[data-palette='gruvbox'] {
+    --paper: light-dark(#fbf1c7, #282828);
+    --ink: light-dark(#3c3836, #ebdbb2);
+    --accent: light-dark(#af3a03, #fe8019);
+    --progress: light-dark(#986107, #fabd2f);
+    --done: light-dark(#657000, #b8bb26);
+    --destructive: light-dark(#9d0006, #fb7265);
+}
+[data-palette='solarized'] {
+    --paper: light-dark(#fdf6e3, #002b36);
+    --ink: light-dark(#073642, #eee8d5);
+    --accent: light-dark(#13699b, #63b5ed);
+    --progress: light-dark(#996600, #e8b52d);
+    --done: light-dark(#197a70, #53cabb);
+    --destructive: light-dark(#be3132, #ff8884);
+}
+[data-palette='rose-pine'] {
+    --paper: light-dark(#faf4ed, #191724);
+    --ink: light-dark(#575279, #e0def4);
+    --accent: light-dark(#994566, #ebbcba);
+    --progress: light-dark(#a45d15, #f6c177);
+    --done: light-dark(#286983, #9ccfd8);
+    --destructive: light-dark(#a93a5b, #eb6f92);
+}
+.atlas {
+    --muted: color-mix(in srgb, var(--ink) 78%, var(--paper));
+    --line: color-mix(in srgb, var(--ink) 16%, transparent);
+    --wash: color-mix(in srgb, var(--ink) 6%, transparent);
+    --card: var(--paper);
+    --input: var(--line);
+    --tint: var(--wash);
+    --shadow: none;
+    --primary: var(--ink);
+    --primary-foreground: var(--paper);
+    --avatar: var(--wash);
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.5 var(--font-sans);
+    min-height: 100dvh;
+    overflow-wrap: anywhere;
+    isolation: isolate;
+}
+
+.atlas:is([data-palette='catppuccin'], [data-palette='rose-pine']) {
+    --muted: color-mix(in srgb, var(--ink) 88%, var(--paper));
+}
+.atlas :is(button, a, summary, input, textarea, select):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+.atlas-ui :is(button, a) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    font-weight: 550;
+    border-radius: 8px;
+    padding: 7px 10px;
+    min-height: 35px;
+    transition:
+        background 0.16s,
+        color 0.16s;
+}
+.atlas-ui :is(button, a):not(.solid):hover {
+    background: var(--wash);
+}
+.atlas-ui :disabled {
+    opacity: 0.8;
+    cursor: default;
+}
+.atlas-ui svg {
+    flex: none;
+}
+.atlas-ui .solid {
+    color: var(--primary-foreground);
+    background: var(--primary);
+}
+.atlas-ui .solid:enabled:hover {
+    background: color-mix(in srgb, var(--primary) 88%, var(--paper));
+}
+.atlas-ui .soft {
+    border: 1px solid var(--input);
+    background: var(--card);
+}
+.atlas-ui :is(label, small) {
+    display: block;
+    font-size: 13px;
+}
+.atlas-ui label {
+    font-weight: 600;
+}
+.atlas-ui :is(input, textarea, select) {
+    width: 100%;
+    background: var(--card);
+    font-size: 15px;
+    font-weight: 400;
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--input);
+    color: var(--ink);
+    margin-top: 5px;
+}
+.atlas-ui textarea {
+    display: block;
+    resize: vertical;
+}
+.atlas-ui :is(input, textarea)::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+.atlas-ui [role='alert'],
+.atlas-ui .danger {
+    color: var(--destructive);
+}
+.atlas-ui small {
+    color: var(--muted);
+}
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font: 600 26px/1 var(--font-display);
+    letter-spacing: -0.055em;
+    white-space: nowrap;
+}
+.brand svg {
+    color: var(--accent);
+}
+.opening {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background-image: radial-gradient(ellipse at 42% 42%, var(--card), transparent 70%);
+}
+.opening header {
+    padding: clamp(24px, 5vh, 58px) 6vw 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.opening .brand {
+    font-size: 30px;
+}
+.welcome {
+    width: min(91%, 1460px);
+    margin: auto;
+    padding: 3vh 0 6vh 5vw;
+    display: grid;
+    align-items: center;
+    grid-template-columns: 41% 59%;
+}
+.welcome h1 {
+    font: 500 clamp(53px, 6.1vw, 99px)/1.01 var(--font-display);
+    letter-spacing: -0.062em;
+    margin-block: 18px 22px;
+}
+.welcome em {
+    color: var(--accent);
+}
+.welcome section > p,
+.welcome [role='status'] p {
+    color: var(--muted);
+    font-size: clamp(17px, 1.35vw, 22px);
+    max-width: 24em;
+    margin-bottom: clamp(26px, 4.5vh, 50px);
+    text-wrap: pretty;
+}
+.welcome form {
+    max-width: 418px;
+    display: grid;
+    gap: 14px;
+}
+.welcome label {
+    font-size: 14px;
+}
+.welcome :is(input, textarea, .solid) {
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 16px;
+    box-shadow: 0 2px 4px #33200009;
+}
+.welcome .email {
+    display: block;
+    position: relative;
+    margin-top: 8px;
+}
+.welcome .email input {
+    margin-top: 0;
+    padding-left: 46px;
+}
+.welcome .email svg {
+    position: absolute;
+    top: calc(50% - 9px);
+    left: 16px;
+    color: var(--muted);
+}
+.welcome .solid {
+    gap: 12px;
+}
+.welcome small {
+    text-align: center;
+}
+.welcome .example {
+    color: var(--muted);
+    font-size: 14px;
+}
+.welcome img {
+    width: 100%;
+    max-height: 81vh;
+}
+
+.workspace {
+    position: relative;
+    height: 100dvh;
+    overflow: hidden;
+}
+.chrome {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    font-size: 14px;
+}
+.chrome > * {
+    pointer-events: auto;
+}
+.chrome header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 66px;
+    padding: 0 25px;
+    background: var(--paper);
+}
+.chrome .brand {
+    padding-right: 22px;
+}
+.chrome nav,
+.row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.chrome nav,
+.opening .account {
+    margin-left: auto;
+}
+.chrome nav b {
+    background: var(--accent);
+    color: var(--paper);
+    min-width: 20px;
+    padding: 0 5px;
+    border-radius: 30px;
+    font: 600 12px/20px var(--font-sans);
+}
+.chrome nav [aria-pressed='true'] {
+    background: var(--tint);
+    color: var(--accent);
+}
+.atlas-ui .switch {
+    min-width: 0;
+    font-size: 16px;
+}
+.switch span,
+.chip span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.atlas-ui .avatar {
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    color: var(--ink);
+    background: var(--avatar);
+}
+.atlas-ui .avatar:hover {
+    background: var(--wash);
+}
+.atlas-ui .menu,
+.composer,
+.panel,
+.notice {
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+}
+.atlas-ui .menu {
+    position: fixed;
+    inset: 60px 20px auto auto;
+    margin: 0;
+    padding: 12px;
+    width: min(290px, 94vw);
+    max-height: 70dvh;
+}
+.atlas-ui #project-menu {
+    inset: 60px auto auto min(19vw, 194px);
+}
+.opening .menu {
+    top: calc(clamp(24px, 5vh, 58px) + 42px);
+    right: 6vw;
+}
+.opening #project-menu {
+    top: calc(clamp(24px, 5vh, 58px) + 42px);
+    left: calc(6vw + 180px);
+}
+.menu :is(strong, small) {
+    display: block;
+    padding: 3px 9px;
+}
+.menu :is(a, button) {
+    justify-content: flex-start;
+    text-align: left;
+    width: 100%;
+}
+.menu a svg {
+    margin-left: auto;
+}
+.menu > button {
+    margin-top: 6px;
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 8px 8px;
+}
+.palette-list {
+    margin: 10px 0;
+    min-width: 0;
+}
+.palette-list legend {
+    font-weight: 600;
+    font-size: 13px;
+    margin: 0 9px 5px;
+    color: var(--muted);
+}
+.menu .palette-list button {
+    gap: 12px;
+    min-height: 40px;
+}
+.menu .palette-list [aria-pressed='true'] {
+    color: var(--accent);
+    background: var(--wash);
+}
+.palette-sample {
+    flex: none;
+    width: 48px;
+    height: 20px;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px #8884;
+    background: linear-gradient(110deg, var(--paper) 34%, var(--accent) 35% 64%, var(--ink) 65%);
+}
+.composer {
+    position: absolute;
+    border-color: var(--input);
+    top: 84px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(590px, 90vw);
+    padding: 7px;
+    max-height: 45dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+.composer:has(textarea:focus) {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.composer form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 9px;
+}
+.composer form > svg {
+    color: var(--muted);
+}
+.atlas .composer form textarea {
+    padding: 6px 0;
+    margin: 0;
+    border: 0;
+    outline: none;
+    resize: none;
+    field-sizing: content;
+    max-height: 100px;
+    background: transparent;
+}
+.composer form .solid {
+    padding: 9px;
+    border-radius: 11px;
+}
+.composer form .solid:disabled {
+    background: var(--wash);
+    color: var(--muted);
+    opacity: 1;
+}
+.composer .chip {
+    max-width: 98%;
+    margin: 3px 6px;
+    padding: 3px 8px;
+    background: var(--tint);
+    color: var(--accent);
+    min-height: 24px;
+    font-size: 13px;
+}
+.focus-path,
+.focus-path ol,
+.focus-path li {
+    display: flex;
+    align-items: center;
+    color: var(--muted);
+}
+.focus-path {
+    padding: 3px 4px 0;
+    font-size: 14px;
+}
+.focus-path ol {
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+.path-root {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 550;
+    border-radius: 8px;
+}
+.focus-path button,
+.path-root {
+    min-height: 32px;
+    padding: 4px 8px;
+    flex: none;
+}
+.focus-path :is(button, .path-root) > span {
+    max-width: min(32vw, 184px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.focus-path button:focus-visible {
+    outline-offset: -3px;
+}
+.focus-path [aria-current] {
+    color: var(--accent);
+    background: var(--tint);
+}
+.focus-path > button:last-child {
+    margin-left: auto;
+}
+@media (max-width: 600px) {
+    .focus-path > button:first-child span {
+        display: none;
+    }
+}
+@keyframes resolve {
+    from {
+        scale: 0.96;
+        translate: 0 6px;
+    }
+}
+@keyframes working {
+    to {
+        rotate: 360deg;
+    }
+}
+@keyframes panel-in {
+    from {
+        translate: var(--slide, 105% 0);
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .working {
+        animation: working 1s linear infinite;
+    }
+    .panel {
+        animation: panel-in 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+        view-transition-name: map-panel;
+        transition: max-height 0.35s ease;
+    }
+    .composer {
+        view-transition-name: map-composer;
+    }
+    :root:has(.workspace)::view-transition-group(*) {
+        animation-duration: 0.32s;
+        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    :root:has(.workspace)::view-transition-old(root),
+    ::view-transition-old(old-label) {
+        display: none;
+    }
+    :root:has(.workspace)::view-transition-new(root),
+    ::view-transition-new(map-scene) {
+        animation: none;
+        mix-blend-mode: normal;
+    }
+    ::view-transition-old(map-scene) {
+        z-index: 1;
+        mask-image: var(--depart-hole, none);
+        transform-origin: var(--depart-origin, center);
+        transform: var(--depart-transform, none);
+        animation: depart 0.24s linear both;
+        mix-blend-mode: normal;
+    }
+    ::view-transition-old(map-panel):only-child {
+        animation: panel-in 0.27s reverse ease-in both;
+    }
+    ::view-transition-new(map-panel):only-child {
+        animation: none;
+    }
+    ::view-transition-group(map-composer),
+    ::view-transition-group(map-panel) {
+        z-index: 2;
+    }
+    :root:has(.workspace)::view-transition {
+        pointer-events: none;
+    }
+    .focus-path li,
+    .atlas-ui .editor,
+    .event-body,
+    .receipt,
+    .atlas-ui .menu:popover-open {
+        animation: resolve 0.22s ease-out;
+    }
+}
+@keyframes depart {
+    to {
+        opacity: 0;
+    }
+}
+.receipt > p {
+    white-space: pre-line;
+    max-height: 15vh;
+    overflow: auto;
+    scrollbar-width: thin;
+    margin-right: 6px;
+}
+.atlas-ui .receipt button {
+    flex: none;
+    color: var(--accent);
+    padding: 6px 9px;
+    gap: 5px;
+}
+.atlas-ui .receipt .dismiss {
+    color: var(--muted);
+}
+.chrome summary {
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 6px 0;
+}
+.chrome details p {
+    margin: 9px 0;
+}
+.row {
+    flex-wrap: wrap;
+}
+.between {
+    justify-content: space-between;
+}
+.panel {
+    position: absolute;
+    top: 82px;
+    right: 15px;
+    padding: 0 17px 17px;
+    width: 360px;
+    max-height: calc(100dvh - 170px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scroll-padding-top: 62px;
+}
+.panel > .row {
+    position: sticky;
+    top: 0;
+    background: var(--card);
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 12px;
+    z-index: 1;
+}
+.panel h2 {
+    font: 520 23px/1.2 var(--font-display);
+    letter-spacing: -0.035em;
+}
+.panel-body h3 {
+    font-weight: 650;
+}
+.panel-body :is(fieldset > h3, .row:has(h3), hr) {
+    border-top: 1px solid var(--line);
+    margin-top: 15px;
+    padding-top: 11px;
+    margin-bottom: 6px;
+}
+.panel :is(button, a) {
+    text-align: left;
+    min-height: 33px;
+    font-size: 13px;
+    padding: 5px 8px;
+    gap: 5px;
+}
+.panel-body .jump {
+    width: 100%;
+    justify-content: flex-start;
+}
+.panel-body .jump > svg {
+    margin-left: auto;
+}
+.panel-body p {
+    white-space: pre-line;
+    margin: 7px 0;
+}
+.panel-body article {
+    padding: 12px 0;
+}
+.panel-body article + article {
+    border-top: 1px solid var(--line);
+}
+.panel-body .question {
+    padding: 12px;
+    margin-top: 8px;
+    background: var(--tint);
+    border-radius: 10px;
+}
+.panel-body .question .row {
+    margin-top: 10px;
+}
+.panel-body .editor {
+    display: grid;
+    gap: 10px;
+    margin-block: 12px;
+}
+.panel-body .editor + .row {
+    margin-top: 10px;
+}
+.status-icon {
+    display: inline-flex;
+    vertical-align: middle;
+    color: var(--muted);
+    flex: none;
+}
+.atlas .status-icon svg {
+    width: 14px;
+    height: 14px;
+    stroke-width: 2;
+}
+.status-icon.in_progress {
+    color: var(--progress);
+}
+.status-icon.in_progress path {
+    fill: currentColor;
+}
+.status-icon.done {
+    color: var(--done);
+}
+.notice {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 25px;
+    width: max-content;
+    max-width: min(94vw, 490px);
+    padding: 8px 8px 8px 16px;
+    box-shadow: 0 4px 20px #0001;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+@media (min-width: 900px) and (max-width: 980px) {
+    .notice {
+        max-width: calc(100vw - 460px);
+    }
+}
+@media (min-width: 900px) and (max-width: 1359px) {
+    .panel {
+        top: var(--panel-top, 158px);
+        max-height: calc(100dvh - var(--panel-top, 158px) - 85px);
+    }
+}
+@media (max-width: 980px) {
+    .chrome nav span {
+        display: none;
+    }
+    .chrome header {
+        gap: 5px;
+        padding-inline: 12px;
+    }
+    .chrome .brand {
+        padding-right: 10px;
+    }
+}
+@media (max-width: 899px) {
+    :root {
+        --slide: 0 105%;
+    }
+    .panel {
+        top: auto;
+        right: 2vw;
+        bottom: max(72px, calc(env(safe-area-inset-bottom) + 60px));
+        max-height: 46dvh;
+        width: 96vw;
+    }
+    .composer {
+        max-height: 32dvh;
+    }
+    .atlas-ui :is(input, textarea, select) {
+        font-size: 16px;
+    }
+    .panel :is(button, a) {
+        min-height: 40px;
+    }
+    .notice {
+        bottom: max(72px, calc(env(safe-area-inset-bottom) + 60px));
+    }
+    .panel ~ .notice {
+        bottom: max(8px, env(safe-area-inset-bottom));
+    }
+    .atlas-ui .receipt button {
+        padding-inline: 6px;
+    }
+}
+@media (max-width: 860px) {
+    .welcome {
+        padding-left: 1vw;
+        grid-template-columns: 46% 54%;
+    }
+}
+@media (max-width: 700px) {
+    .opening header {
+        padding: 20px 5vw;
+        gap: 5px;
+    }
+    .opening .brand {
+        font-size: 23px;
+    }
+    .welcome {
+        display: flex;
+        flex-direction: column;
+        padding: 1vh 0 0;
+    }
+    .welcome section {
+        width: min(100%, 418px);
+    }
+    .welcome h1 {
+        font-size: clamp(42px, 12.5vw, 60px);
+        margin: 10px 0 15px;
+    }
+    .welcome figure {
+        width: min(105%, 460px);
+        margin: 22px 0 0;
+    }
+    .chrome .brand {
+        font-size: 0;
+        gap: 0;
+        border: 0;
+        padding: 0;
+    }
+    .chrome header {
+        padding-inline: 8px;
+        gap: 1px;
+        height: 56px;
+    }
+    .chrome .brand svg {
+        width: 28px;
+    }
+    .chrome nav {
+        gap: 0;
+    }
+    .chrome nav button {
+        position: relative;
+        min-height: 40px;
+        width: 36px;
+    }
+    .chrome nav b {
+        position: absolute;
+        right: -3px;
+        top: -1px;
+        min-width: 16px;
+        line-height: 16px;
+        padding: 0 4px;
+    }
+    .chrome .switch {
+        font-size: 14px;
+        padding: 6px;
+        gap: 2px;
+    }
+    .atlas-ui #project-menu {
+        top: 61px;
+        left: 3vw;
+    }
+    .opening #account-menu {
+        top: 61px;
+    }
+    .composer {
+        top: 66px;
+        width: 95vw;
+    }
+    .composer form {
+        padding-left: 5px;
+        gap: 7px;
+    }
+    .composer form > svg {
+        display: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .atlas-ui :is(button, a) {
+        transition: none;
+    }
+}

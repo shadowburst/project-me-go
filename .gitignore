@@ -1,6 +1,10 @@
 *.log
 .DS_Store
 .env
+.env.before_lerd
+.env.lerd_override
+.lerd.local.yaml
+.env.testing
 .env.backup
 .env.production
 /.codex
